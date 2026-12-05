@@ -1,0 +1,66 @@
+#!/bin/sh
+# Tre 2.0: tùy chỉnh bên trong hệ thống, chạy sau khi đã cài đủ phần mềm.
+# Mỗi bước tự bỏ qua nếu không tìm thấy tệp, để không làm hỏng cả quá trình dựng.
+set -e
+
+echo "[tre] Đặt tên tiếng Việt cho bộ văn phòng"
+mkdir -p /usr/local/share/applications
+doi_ten() {
+    nguon="/usr/share/applications/$1"
+    if [ ! -f "$nguon" ]; then
+        echo "[tre]   bỏ qua $1 (không có)"
+        return 0
+    fi
+    # Chỉ đổi dòng Name trong mục [Desktop Entry], bỏ các bản dịch tên khác
+    awk -v ten="$2" '
+        /^\[/ { muc = $0 }
+        muc == "[Desktop Entry]" && /^Name\[/ { next }
+        muc == "[Desktop Entry]" && /^Name=/ { print "Name=" ten; next }
+        { print }
+    ' "$nguon" > "/usr/local/share/applications/$1"
+}
+doi_ten libreoffice-writer.desktop "Tre Soạn thảo"
+doi_ten libreoffice-calc.desktop "Tre Bảng tính"
+doi_ten libreoffice-impress.desktop "Tre Trình chiếu"
+
+echo "[tre] Chọn LightDM làm màn hình đăng nhập"
+if [ -x /usr/sbin/lightdm ]; then
+    echo /usr/sbin/lightdm > /etc/X11/default-display-manager
+    if [ -f /lib/systemd/system/sddm.service ] || [ -f /usr/lib/systemd/system/sddm.service ]; then
+        systemctl disable sddm.service || true
+    fi
+    systemctl enable lightdm.service || true
+fi
+# Phiên làm việc mặc định là LXQt
+mkdir -p /etc/lightdm/lightdm.conf.d
+cat > /etc/lightdm/lightdm.conf.d/50-tre.conf <<'EOF'
+[Seat:*]
+user-session=lxqt
+EOF
+
+echo "[tre] Đổi tên trong trình cài đặt"
+BRANDING=/etc/calamares/branding/debian/branding.desc
+if [ -f "$BRANDING" ]; then
+    sed -i \
+        -e 's/^\(\s*productName:\).*/\1 "Tre"/' \
+        -e 's/^\(\s*shortProductName:\).*/\1 "Tre"/' \
+        -e 's/^\(\s*version:\).*/\1 "2.0"/' \
+        -e 's/^\(\s*shortVersion:\).*/\1 "2.0"/' \
+        -e 's/^\(\s*versionedName:\).*/\1 "Tre 2.0"/' \
+        -e 's/^\(\s*shortVersionedName:\).*/\1 "Tre 2.0"/' \
+        -e 's/^\(\s*bootloaderEntryName:\).*/\1 "Tre"/' \
+        "$BRANDING"
+fi
+
+echo "[tre] Tạo sẵn tiếng Việt"
+if [ -f /etc/locale.gen ]; then
+    sed -i -e 's/^# *vi_VN.UTF-8/vi_VN.UTF-8/' -e 's/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
+    locale-gen || true
+fi
+
+echo "[tre] Ghi tên hệ điều hành"
+cat > /etc/tre-release <<'EOF'
+Tre 2.0 - hệ điều hành học tập, dựng trên Debian 13
+EOF
+
+echo "[tre] Xong phần tùy chỉnh"

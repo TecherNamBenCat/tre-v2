@@ -1,0 +1,80 @@
+# =============================================================
+#  Danh sách phần mềm của Tre 2.0 (bản gọn)
+#  Muốn bỏ một phần mềm: thêm dấu # ở đầu dòng.
+#  Tên nào không có trong kho Debian 13 sẽ được tự bỏ qua khi dựng.
+# =============================================================
+
+# ---- Khởi động trực tiếp (live) và bộ cài đặt ----
+live-boot
+live-boot-initramfs-tools
+live-config
+live-config-systemd
+calamares
+calamares-settings-debian
+
+# ---- Màn hình đăng nhập và nền đồ họa ----
+xorg
+lightdm
+lightdm-gtk-greeter
+
+# ---- Giao diện LXQt, bố cục giống Windows 10 ----
+lxqt-core
+lxqt-config
+lxqt-panel
+lxqt-runner
+lxqt-notificationd
+lxqt-powermanagement
+lxqt-policykit
+lxqt-sudo
+lxqt-archiver
+lxqt-themes
+openbox
+obconf-qt
+pcmanfm-qt
+qterminal
+featherpad
+lximage-qt
+qps
+screengrab
+papirus-icon-theme
+xdg-user-dirs
+
+# ---- Mạng, âm thanh, USB ----
+network-manager
+nm-tray
+pipewire-audio
+pavucontrol-qt
+gvfs
+gvfs-backends
+udisks2
+ntfs-3g
+exfatprogs
+
+# ---- Tiếng Việt ----
+locales
+fcitx5
+fcitx5-bamboo
+fcitx5-frontend-gtk3
+fcitx5-frontend-qt5
+fcitx5-frontend-qt6
+fcitx5-config-qt
+im-config
+fonts-noto-core
+fonts-dejavu
+fonts-liberation2
+fonts-crosextra-carlito
+fonts-crosextra-caladea
+
+# ---- Internet ----
+firefox-esr
+firefox-esr-l10n-vi
+
+# ---- Văn phòng: Tre Soạn thảo, Tre Bảng tính, Tre Trình chiếu ----
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-qt6
+libreoffice-l10n-vi
+
+# ---- Quản trị ----
+sudo
