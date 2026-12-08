@@ -26,10 +26,11 @@ DS="$HOME/.config/gtk-3.0/bookmarks"
 if [ ! -s "$DS" ]; then
     mkdir -p "$(dirname "$DS")"
     : > "$DS"
-    for loai in DOCUMENTS DOWNLOAD PICTURES MUSIC VIDEOS; do
-        d="$(thu_muc "$loai")"
+    # Tên hiện ở cột bên trái bằng tiếng Việt, giống Windows
+    for muc in "DOCUMENTS:Tài liệu" "DOWNLOAD:Tải về" "PICTURES:Hình ảnh" "MUSIC:Âm nhạc" "VIDEOS:Video"; do
+        d="$(thu_muc "${muc%%:*}")"
         [ -n "$d" ] || continue
         mkdir -p "$d"
-        printf 'file://%s %s\n' "$(printf '%s' "$d" | sed 's/ /%20/g')" "$(basename "$d")" >> "$DS"
+        printf 'file://%s %s\n' "$(printf '%s' "$d" | sed 's/ /%20/g')" "${muc#*:}" >> "$DS"
     done
 fi

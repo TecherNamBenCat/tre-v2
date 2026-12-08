@@ -35,7 +35,7 @@ for an in libreoffice-startcenter.desktop libreoffice-draw.desktop libreoffice-m
 done
 
 echo "[tre] Biểu tượng cài đặt: Cài đặt Tre"
-sua_muc install-debian.desktop "Cài đặt Tre" /usr/share/tre/logo/tre-logo-256.png
+sua_muc calamares-install-debian.desktop "Cài đặt Tre" /usr/share/tre/logo/tre-logo-256.png
 
 echo "[tre] Chọn LightDM làm màn hình đăng nhập"
 if [ -x /usr/sbin/lightdm ]; then
