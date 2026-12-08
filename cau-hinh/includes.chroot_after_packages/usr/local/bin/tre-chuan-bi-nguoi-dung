@@ -1,0 +1,35 @@
+#!/bin/sh
+# Tre: chạy mỗi lần đăng nhập để chuẩn bị thư mục giống Windows.
+# - Tạo các thư mục Tài liệu, Tải về, Ảnh... bằng tiếng Việt
+# - Chép mẫu cho mục "Tạo mới" khi bấm chuột phải
+# - Ghim các thư mục vào cột bên trái của Quản lý tệp
+
+xdg-user-dirs-update >/dev/null 2>&1 || true
+
+thu_muc() {
+    d="$(xdg-user-dir "$1" 2>/dev/null)"
+    if [ -n "$d" ] && [ "$d" != "$HOME" ]; then
+        echo "$d"
+    fi
+}
+
+MAU="$(thu_muc TEMPLATES)"
+[ -n "$MAU" ] || MAU="$HOME/Mẫu"
+mkdir -p "$MAU"
+for f in /usr/share/tre/mau/*; do
+    [ -e "$f" ] || continue
+    ten="$(basename "$f")"
+    [ -e "$MAU/$ten" ] || cp "$f" "$MAU/$ten"
+done
+
+DS="$HOME/.config/gtk-3.0/bookmarks"
+if [ ! -s "$DS" ]; then
+    mkdir -p "$(dirname "$DS")"
+    : > "$DS"
+    for loai in DOCUMENTS DOWNLOAD PICTURES MUSIC VIDEOS; do
+        d="$(thu_muc "$loai")"
+        [ -n "$d" ] || continue
+        mkdir -p "$d"
+        printf 'file://%s %s\n' "$(printf '%s' "$d" | sed 's/ /%20/g')" "$(basename "$d")" >> "$DS"
+    done
+fi

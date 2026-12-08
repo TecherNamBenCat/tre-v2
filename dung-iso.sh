@@ -7,7 +7,7 @@
 set -euo pipefail
 
 GOC="$(cd "$(dirname "$0")" && pwd)"
-PHIEN_BAN="${PHIEN_BAN:-2.0}"
+PHIEN_BAN="${PHIEN_BAN:-2.1}"
 THU_MUC_DUNG="$GOC/dung"
 KET_QUA="$GOC/ket-qua"
 NHAT_KY="$KET_QUA/nhat-ky-dung.log"

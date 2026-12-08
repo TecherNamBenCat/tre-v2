@@ -1,43 +1,71 @@
 #!/bin/bash
 # Khởi động thử ISO trong máy ảo QEMU (2 GB RAM, giống máy phòng tin học),
-# chụp màn hình theo từng mốc thời gian và ghi lại nhật ký cổng nối tiếp.
-# Dùng: kiem-tra/chay-thu.sh ket-qua/tre-2.0-amd64.iso
+# rồi tự thao tác như người dùng và chụp màn hình từng bước:
+#   1. màn hình nền   2. bấm phím Windows   3. chuột phải lên màn hình nền
+#   4. Windows + E (Quản lý tệp)   5. tìm và mở Tre Soạn thảo từ menu Start
+# Dùng: kiem-tra/chay-thu.sh ket-qua/tre-2.1-amd64.iso
 set -u
 
 ISO="$1"
 RA="anh-chup"
 mkdir -p "$RA"
 MON=/tmp/tre-qemu-monitor
+QMP=/tmp/tre-qemu-qmp
 
 TANG_TOC=()
+HE_SO=1
 if [[ -w /dev/kvm ]]; then
     TANG_TOC=(-enable-kvm -cpu host)
-    MOC=(20 45 75 105 150 200)
 else
     echo "Không có KVM, máy ảo sẽ chạy chậm"
-    MOC=(60 150 240 360 480 600)
+    HE_SO=3
 fi
 
 qemu-system-x86_64 "${TANG_TOC[@]}" -m 2048 -smp 2 \
     -cdrom "$ISO" -boot d -vga std -display none \
+    -usb -device usb-tablet \
     -nic user,model=e1000 \
     -serial "file:$RA/cong-noi-tiep.log" \
-    -monitor "unix:$MON,server,nowait" &
+    -monitor "unix:$MON,server,nowait" \
+    -qmp "unix:$QMP,server,nowait" &
 PID=$!
 
-lenh() { echo "$1" | socat - "UNIX-CONNECT:$MON" >/dev/null 2>&1; }
+# Gửi lệnh cho máy ảo
+lenh() { (echo "$1"; sleep 1) | socat - "UNIX-CONNECT:$MON" >/dev/null 2>&1; }
+qmp() { (echo '{"execute":"qmp_capabilities"}'; echo "$1"; sleep 1) | socat - "UNIX-CONNECT:$QMP" >/dev/null 2>&1; }
+cho() { sleep $(( $1 * HE_SO )); }
+chup() {
+    lenh "screendump /tmp/tre-man-hinh.ppm"
+    convert /tmp/tre-man-hinh.ppm "$RA/$1.png" 2>/dev/null || true
+    echo "Đã chụp: $1"
+}
+phim() { lenh "sendkey $1"; sleep 1; }
+# Chuột phải tại điểm (x, y) trên màn hình 1280x800
+chuot_phai() {
+    local x=$(( $1 * 32767 / 1280 )) y=$(( $2 * 32767 / 800 ))
+    qmp "{\"execute\":\"input-send-event\",\"arguments\":{\"events\":[{\"type\":\"abs\",\"data\":{\"axis\":\"x\",\"value\":$x}},{\"type\":\"abs\",\"data\":{\"axis\":\"y\",\"value\":$y}}]}}"
+    qmp '{"execute":"input-send-event","arguments":{"events":[{"type":"btn","data":{"down":true,"button":"right"}}]}}'
+    qmp '{"execute":"input-send-event","arguments":{"events":[{"type":"btn","data":{"down":false,"button":"right"}}]}}'
+}
 
 # Nhấn Enter ở menu khởi động (phòng khi menu không tự chạy)
-sleep 8; lenh "sendkey ret"
+sleep 8; phim ret
 
-DA_QUA=8
-for t in "${MOC[@]}"; do
-    sleep $((t - DA_QUA)); DA_QUA=$t
-    lenh "screendump /tmp/tre-man-hinh.ppm"
-    sleep 1
-    convert /tmp/tre-man-hinh.ppm "$RA/sau-${t}-giay.png" 2>/dev/null || true
-    echo "Đã chụp màn hình sau $t giây"
-done
+cho 70;  chup 1-man-hinh-nen
+
+phim meta_l; cho 3; chup 2-menu-start
+phim esc; cho 2
+
+chuot_phai 640 300; cho 3; chup 3-chuot-phai-man-hinh-nen
+phim esc; cho 2
+
+phim meta_l-e; cho 6; chup 4-quan-ly-tep
+phim alt-f4; cho 2
+
+phim meta_l; cho 3
+for k in s o a n; do phim "$k"; done
+cho 2; chup 5-tim-trong-menu
+phim ret; cho 25; chup 6-tre-soan-thao
 
 lenh "quit"; sleep 2; kill "$PID" 2>/dev/null || true
 

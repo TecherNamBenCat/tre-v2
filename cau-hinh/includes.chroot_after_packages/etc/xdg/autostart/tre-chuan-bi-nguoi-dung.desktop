@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Tre - chuẩn bị thư mục người dùng
+Exec=/usr/local/bin/tre-chuan-bi-nguoi-dung
+NoDisplay=true
+X-LXQt-Need-Tray=false

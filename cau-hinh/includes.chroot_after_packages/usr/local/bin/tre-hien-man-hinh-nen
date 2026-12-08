@@ -1,0 +1,7 @@
+#!/bin/sh
+# Bật/tắt chế độ hiện màn hình nền (giống phím Windows + D)
+if wmctrl -m 2>/dev/null | grep -q 'showing the desktop.*ON'; then
+    wmctrl -k off
+else
+    wmctrl -k on
+fi

@@ -2,22 +2,26 @@
 
 Hệ điều hành học tập miễn phí cho phòng tin học, dựng trên Debian 13. Giao diện quen tay như Windows 10 nhưng mang nhận diện riêng của Tre.
 
-## Có gì trong bản 2.0 (bản gọn)
+## Có gì trong Tre 2.1
 
-- Giao diện LXQt nhẹ, hợp máy 2 GB RAM: thanh tác vụ ở dưới, nút menu hình cây tre ở góc trái, đồng hồ và nút hiện màn hình nền ở góc phải.
-- Gõ tiếng Việt bật sẵn (fcitx5 + Bamboo, kiểu Telex).
-- Tài khoản **giaovien**: chạy thử từ USB thì tự vào; cài lên máy thì máy tự vào tài khoản này.
-- Hình nền lũy tre làng và 15 hình nền khác.
-- Tre Soạn thảo, Tre Bảng tính, Tre Trình chiếu (dựa trên LibreOffice), trình duyệt Firefox.
-- Trình cài đặt Calamares.
+- Giao diện LXQt nhẹ, hợp máy 2 GB RAM, thao tác giống Windows 10:
+  - Menu Start có ô tìm kiếm, mở bằng phím Windows; thanh tác vụ ở dưới, đồng hồ và nút hiện màn hình nền ở góc phải.
+  - Kéo cửa sổ sát cạnh trái/phải để chia đôi màn hình, kéo lên mép trên để phóng to.
+  - Màn hình nền: nhấp đúp để mở; chuột phải → Tạo mới (thư mục, tài liệu, bảng tính, bản trình chiếu, tệp văn bản).
+  - Phím tắt: Windows, Windows+E, Windows+D, Windows+L, Alt+Tab, Alt+F4, Ctrl+Shift+Esc, PrtScn, Windows+Shift+S.
+- Gõ tiếng Việt bật sẵn (fcitx5 + Bamboo, kiểu Telex; Ctrl+Space để bật/tắt).
+- Tài khoản **giaovien**: chạy thử từ USB thì tự vào (mật khẩu `live`); cài lên máy thì máy tự vào tài khoản này.
+- Tre Soạn thảo, Tre Bảng tính, Tre Trình chiếu (dựa trên LibreOffice), mặc định lưu dạng .docx, .xlsx, .pptx; trình duyệt Firefox.
+- Học lập trình: Code::Blocks (kèm g++, gdb). Sơ đồ tư duy: VYM.
+- Hình nền lũy tre làng và 15 hình nền khác. Trình cài đặt "Cài đặt Tre".
 
-Sẽ thêm ở các bản sau, mỗi lần một phần: màn hình khởi động động, tự cập nhật, phần mềm học tập, chạy phần mềm Windows (Wine).
+Sẽ thêm ở Tre 2.2: TurboWarp (thay Scratch 3), Wine để thử chạy MindMaple Lite.
 
 ## Lấy file ISO
 
 1. Vào tab **Actions** của kho này, chọn lần dựng mới nhất có dấu ✓ xanh.
 2. Kéo xuống mục **Artifacts**, bấm **tre-iso** để tải về (cần đăng nhập GitHub).
-3. Giải nén ra file `tre-2.0-amd64.iso`.
+3. Giải nén ra file `tre-2.1-amd64.iso`.
 
 Muốn dựng lại: tab **Actions** → **Dựng ISO Tre** → **Run workflow**. Mỗi lần đưa mã mới lên nhánh `main`, GitHub cũng tự dựng lại.
 

@@ -28,8 +28,9 @@ lxqt-policykit
 lxqt-sudo
 lxqt-archiver
 lxqt-themes
+xfwm4
 openbox
-obconf-qt
+wmctrl
 pcmanfm-qt
 qterminal
 featherpad
@@ -75,6 +76,12 @@ libreoffice-calc
 libreoffice-impress
 libreoffice-qt6
 libreoffice-l10n-vi
+
+# ---- Học lập trình và sơ đồ tư duy ----
+codeblocks
+g++
+gdb
+vym
 
 # ---- Quản trị ----
 sudo
