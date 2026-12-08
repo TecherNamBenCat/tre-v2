@@ -14,11 +14,13 @@ sua_muc() {
     if [ ! -f "$tep.goc" ]; then
         dpkg-divert --local --rename --divert "$tep.goc" --add "$tep"
     fi
-    # $2 = tên mới (để trống nếu giữ tên), $3 = biểu tượng mới, $4 = "an" để ẩn khỏi menu
-    awk -v ten="$2" -v bieutuong="$3" -v an="$4" '
+    # $2 = tên mới (để trống nếu giữ tên), $3 = biểu tượng mới, $4 = "an" để ẩn khỏi menu,
+    # $5 = từ khóa tìm kiếm tiếng Việt (gõ không dấu trong menu Start vẫn tìm ra)
+    awk -v ten="$2" -v bieutuong="$3" -v an="$4" -v tukhoa="$5" '
         /^\[/ { muc = $0; print; if (muc == "[Desktop Entry]" && an == "an") print "NoDisplay=true"; next }
         muc == "[Desktop Entry]" && ten != "" && /^(Name|GenericName)\[/ { next }
-        muc == "[Desktop Entry]" && ten != "" && /^Name=/ { print "Name=" ten; next }
+        muc == "[Desktop Entry]" && tukhoa != "" && /^Keywords\[vi\]=/ { next }
+        muc == "[Desktop Entry]" && ten != "" && /^Name=/ { print "Name=" ten; if (tukhoa != "") print "Keywords[vi]=" tukhoa; next }
         muc == "[Desktop Entry]" && bieutuong != "" && /^Icon=/ { print "Icon=" bieutuong; next }
         muc == "[Desktop Entry]" && an == "an" && /^NoDisplay=/ { next }
         { print }
@@ -27,15 +29,22 @@ sua_muc() {
 
 echo "[tre] Bộ văn phòng: chỉ giữ Tre Soạn thảo, Tre Bảng tính, Tre Trình chiếu"
 rm -f /usr/local/share/applications/libreoffice-*.desktop
-sua_muc libreoffice-writer.desktop "Tre Soạn thảo"
-sua_muc libreoffice-calc.desktop "Tre Bảng tính"
-sua_muc libreoffice-impress.desktop "Tre Trình chiếu"
+sua_muc libreoffice-writer.desktop "Tre Soạn thảo" "" "" "soan thao;soạn thảo;van ban;văn bản;word;docx;"
+sua_muc libreoffice-calc.desktop "Tre Bảng tính" "" "" "bang tinh;bảng tính;tinh toan;tính toán;excel;xlsx;"
+sua_muc libreoffice-impress.desktop "Tre Trình chiếu" "" "" "trinh chieu;trình chiếu;bai giang;bài giảng;powerpoint;pptx;"
 for an in libreoffice-startcenter.desktop libreoffice-draw.desktop libreoffice-math.desktop libreoffice-base.desktop libreoffice-xsltfilter.desktop; do
     sua_muc "$an" "" "" an
 done
 
 echo "[tre] Biểu tượng cài đặt: Cài đặt Tre"
 sua_muc calamares-install-debian.desktop "Cài đặt Tre" /usr/share/tre/logo/tre-logo-256.png
+
+echo "[tre] Menu Start: đổi tên mục Leave"
+TM=/usr/share/desktop-directories/lxqt-leave.directory
+if [ -f "$TM" ] && [ ! -f "$TM.goc" ]; then
+    dpkg-divert --local --rename --divert "$TM.goc" --add "$TM"
+    grep -v '^Name\[vi\]=' "$TM.goc" | sed '/^Name=/a Name[vi]=Tắt máy' > "$TM"
+fi
 
 echo "[tre] Chọn LightDM làm màn hình đăng nhập"
 if [ -x /usr/sbin/lightdm ]; then

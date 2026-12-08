@@ -35,6 +35,7 @@ Mỗi lần dựng, GitHub tự khởi động thử ISO trong máy ảo 2 GB RA
 | `cau-hinh/package-lists/` | Danh sách phần mềm |
 | `cau-hinh/includes.chroot_after_packages/` | Tệp chép vào hệ thống: giao diện, hình nền, bộ gõ, trình cài |
 | `cau-hinh/hooks/normal/` | Bước tùy chỉnh chạy bên trong hệ thống |
+| `ban-dich/` | Bản dịch tiếng Việt Tre tự làm thêm (menu Start, Quản lý tệp) |
 | `kiem-tra/chay-thu.sh` | Khởi động thử trong máy ảo |
 | `.github/workflows/dung-iso.yml` | Quy trình dựng tự động trên GitHub |
 

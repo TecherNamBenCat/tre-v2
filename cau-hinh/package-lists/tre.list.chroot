@@ -30,8 +30,9 @@ lxqt-archiver
 lxqt-themes
 xfwm4
 openbox
-wmctrl
 pcmanfm-qt
+libfm-qt-l10n
+lxqt-panel-l10n
 qterminal
 featherpad
 lximage-qt

@@ -59,6 +59,18 @@ lb config \
 cp -a "$GOC/cau-hinh/." config/
 chmod +x config/hooks/normal/*.hook.chroot
 
+# Dịch thêm giao diện sang tiếng Việt (phần bản gốc chưa có): ban-dich/*.ts -> tệp .qm
+if [[ -d "$GOC/ban-dich" ]]; then
+    apt-get install -y -qq qt6-l10n-tools >/dev/null
+    while IFS= read -r ts; do
+        dich="${ts#"$GOC/ban-dich/"}"
+        dich="config/includes.chroot_after_packages/${dich%.ts}.qm"
+        mkdir -p "$(dirname "$dich")"
+        /usr/lib/qt6/bin/lrelease -silent "$ts" -qm "$dich" \
+            || echo "CẢNH BÁO: không dịch được $ts" | tee -a "$NHAT_KY"
+    done < <(find "$GOC/ban-dich" -name '*.ts')
+fi
+
 echo "== Bước 3/4: Kiểm tra danh sách phần mềm =="
 # Tên nào không có trong kho Debian 13 thì bỏ qua (ghi cảnh báo), không dừng giữa chừng.
 for DS in config/package-lists/*.list.chroot; do
