@@ -36,6 +36,14 @@ for an in libreoffice-startcenter.desktop libreoffice-draw.desktop libreoffice-m
     sua_muc "$an" "" "" an
 done
 
+echo "[tre] Tắt màn hình chào khi mở Tre Soạn thảo lần đầu"
+XCU=/etc/skel/.config/libreoffice/4/user/registrymodifications.xcu
+LO_PB="$(timeout 120 /usr/lib/libreoffice/program/soffice --version 2>/dev/null | awk '/LibreOffice/ {print $2; exit}' | cut -d. -f1,2)" || true
+echo "[tre]   phiên bản LibreOffice: ${LO_PB:-không rõ}"
+if [ -f "$XCU" ] && [ -n "$LO_PB" ]; then
+    sed -i "s/TRE_PHIEN_BAN_LO/$LO_PB/" "$XCU"
+fi
+
 echo "[tre] Tên ứng dụng thường dùng giống Windows"
 sua_muc pcmanfm-qt.desktop "Quản lý tệp" "" "" "quan ly tep;thu muc;file explorer;explorer;"
 sua_muc firefox-esr.desktop "Firefox" "" "" "trinh duyet;trình duyệt;internet;web;"
