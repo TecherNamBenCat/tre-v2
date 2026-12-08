@@ -36,6 +36,12 @@ for an in libreoffice-startcenter.desktop libreoffice-draw.desktop libreoffice-m
     sua_muc "$an" "" "" an
 done
 
+echo "[tre] Tên ứng dụng thường dùng giống Windows"
+sua_muc pcmanfm-qt.desktop "Quản lý tệp" "" "" "quan ly tep;thu muc;file explorer;explorer;"
+sua_muc firefox-esr.desktop "Firefox" "" "" "trinh duyet;trình duyệt;internet;web;"
+sua_muc vym.desktop "Sơ đồ tư duy VYM" "" "" "so do tu duy;sơ đồ tư duy;mindmap;mind map;"
+sua_muc codeblocks.desktop "Code::Blocks" "" "" "lap trinh;lập trình;c++;pascal;"
+
 echo "[tre] Biểu tượng cài đặt: Cài đặt Tre"
 sua_muc calamares-install-debian.desktop "Cài đặt Tre" /usr/share/tre/logo/tre-logo-256.png
 

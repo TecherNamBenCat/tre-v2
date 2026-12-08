@@ -2,7 +2,7 @@
 # Khởi động thử ISO trong máy ảo QEMU (2 GB RAM, giống máy phòng tin học),
 # rồi tự thao tác như người dùng và chụp màn hình từng bước:
 #   1. màn hình nền   2. bấm phím Windows / bấm nút Start   3. chuột phải lên màn hình nền
-#   4. Windows + E (Quản lý tệp)   5-6. tìm và mở Tre Soạn thảo từ menu Start
+#   4. Windows + E (Quản lý tệp)   5-6. tìm và mở Tre Soạn thảo từ menu Start   7. mở Cài đặt Tre
 # Cuối cùng đăng nhập qua cổng nối tiếp để ghi thông tin kiểm tra vào nhật ký.
 # Dùng: kiem-tra/chay-thu.sh ket-qua/tre-2.1-amd64.iso
 set -u
@@ -73,6 +73,10 @@ bam 14 780 left; cho 3
 for k in s o a n; do phim "$k"; done
 cho 2; chup 5-tim-trong-menu
 phim ret; cho 25; chup 6-tre-soan-thao
+phim alt-f4; cho 3
+
+# Chọn biểu tượng "Cài đặt Tre" trên màn hình nền rồi nhấn Enter để mở
+bam 68 45 left; cho 1; phim ret; cho 20; chup 7-cai-dat-tre
 
 # Đăng nhập qua cổng nối tiếp để ghi lại thông tin kiểm tra vào nhật ký
 go_noi_tiep ""; sleep 2

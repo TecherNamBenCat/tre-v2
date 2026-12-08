@@ -22,6 +22,19 @@ for f in /usr/share/tre/mau/*; do
     [ -e "$MAU/$ten" ] || cp "$f" "$MAU/$ten"
 done
 
+# Biểu tượng "Cài đặt Tre" trên màn hình nền: đánh dấu tin cậy để bấm đúp là chạy
+(
+    MHN="$(thu_muc DESKTOP)"
+    [ -n "$MHN" ] || MHN="$HOME/Desktop"
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        if [ -f "$MHN/calamares-install-debian.desktop" ]; then
+            gio set "$MHN/calamares-install-debian.desktop" metadata::trust true 2>/dev/null || true
+            break
+        fi
+        sleep 2
+    done
+) &
+
 DS="$HOME/.config/gtk-3.0/bookmarks"
 if [ ! -s "$DS" ]; then
     mkdir -p "$(dirname "$DS")"
