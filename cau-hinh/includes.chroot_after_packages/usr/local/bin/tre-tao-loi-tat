@@ -15,6 +15,7 @@ ten_trong() {   # tìm tên chưa có trên màn hình nền: "a - Lối tắt.t
 for nguon in "$@"; do
     [[ -e "$nguon" ]] || continue
     nguon="$(realpath "$nguon")"
+    [[ "$nguon" == "$(realpath "$MHN")" ]] && continue
     [[ "$(dirname "$nguon")" == "$(realpath "$MHN")" ]] && [[ "$nguon" != *.desktop ]] && continue
     ten="$(basename "$nguon")"
     if [[ "$nguon" == *.desktop && -f "$nguon" ]]; then

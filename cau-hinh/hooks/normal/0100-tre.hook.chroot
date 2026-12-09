@@ -51,6 +51,11 @@ sua_muc firefox-esr.desktop "Firefox" "" "" "trinh duyet;trình duyệt;internet
 sua_muc vym.desktop "Sơ đồ tư duy VYM" "" "" "so do tu duy;sơ đồ tư duy;mindmap;mind map;"
 sua_muc codeblocks.desktop "Code::Blocks" "" "" "lap trinh;lập trình;c++;pascal;"
 sua_muc turbowarp-desktop.desktop "TurboWarp" "" "" "scratch;lap trinh;lập trình;keo tha;kéo thả;sb3;"
+# Máy không có card đồ họa hỗ trợ (máy cũ, máy ảo): vẫn cho TurboWarp vẽ bằng CPU thay vì báo lỗi WebGL
+TW=/usr/share/applications/turbowarp-desktop.desktop
+if [ -f "$TW" ]; then
+    sed -i 's#^Exec=/opt/TurboWarp/turbowarp-desktop #Exec=/opt/TurboWarp/turbowarp-desktop --ignore-gpu-blocklist --enable-unsafe-swiftshader #' "$TW"
+fi
 
 echo "[tre] Biểu tượng cài đặt: Cài đặt Tre"
 sua_muc calamares-install-debian.desktop "Cài đặt Tre" /usr/share/tre/logo/tre-logo-256.png

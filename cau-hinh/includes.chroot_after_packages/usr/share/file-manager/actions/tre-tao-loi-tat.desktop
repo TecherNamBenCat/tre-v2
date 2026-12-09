@@ -11,4 +11,5 @@ Profiles=tep;
 Name=Tạo lối tắt
 MimeTypes=all/all;
 Schemes=file;
+Folders=/;!/home/*/Desktop;!/root/Desktop;
 Exec=/usr/local/bin/tre-tao-loi-tat %F

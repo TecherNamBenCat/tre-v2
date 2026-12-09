@@ -3,8 +3,8 @@
 # rồi tự thao tác như người dùng và chụp màn hình từng bước:
 #   1. màn hình nền   2. bấm phím Windows / bấm nút Start   3. chuột phải lên màn hình nền
 #   4. Windows + E (Quản lý tệp)   5-6. tìm và mở Tre Soạn thảo từ menu Start
-#   7. Windows + D, có lối tắt mới đặt ra màn hình nền   7b. chuột phải lên lối tắt
-#   8. mở Cài đặt Tre   9. tìm và mở TurboWarp
+#   7. Windows + D, có lối tắt mới đặt ra màn hình nền   8. mở lối tắt đầu tiên
+#   8b. chuột phải vào tệp trong Quản lý tệp (có "Tạo lối tắt trên màn hình nền")   9. tìm và mở TurboWarp
 # Giữa chừng đăng nhập qua cổng nối tiếp để tạo lối tắt (như "Thêm vào màn hình nền")
 # và ghi thông tin kiểm tra vào nhật ký.
 # Dùng: kiem-tra/chay-thu.sh ket-qua/tre-2.2-amd64.iso
@@ -88,19 +88,23 @@ sleep 6
 
 # Windows + D: thu nhỏ hết cửa sổ để xem màn hình nền và hai lối tắt mới
 phim meta_l-d; cho 4; chup 7-windows-d
-# Lối tắt TurboWarp nằm ở ô thứ 5 cột đầu: bấm chuột phải để xem menu
-bam 69 535 right; cho 3; chup 7b-chuot-phai-loi-tat
-phim esc; cho 2
 
-# Chọn biểu tượng "Cài đặt Tre" và nhấn Enter để mở
-bam 68 45 left; cho 1; phim ret; cho 20; chup 8-cai-dat-tre
+# Mở biểu tượng đầu tiên trên màn hình nền (lối tắt mới nhất) bằng Enter
+bam 68 45 left; cho 1; phim ret; cho 10; chup 8-mo-loi-tat
+phim alt-f4; cho 2
+
+# Mở thư mục Tài liệu trong Quản lý tệp, chọn tệp, nhấn phím menu (giống chuột phải)
+go_noi_tiep 'export $(tr "\\0" "\\n" < /proc/$(pgrep -u giaovien -x lxqt-session)/environ | grep -E "^(DISPLAY|XAUTHORITY|DBUS_SESSION_BUS_ADDRESS)="); (pcmanfm-qt "$(xdg-user-dir DOCUMENTS)" >/dev/null 2>&1 &)'
+cho 8
+phim ctrl-a; cho 1; phim menu; cho 2; chup 8b-chuot-phai-trong-quan-ly-tep
+phim esc; cho 1; phim alt-f4; cho 2
 
 # Tìm "turbo" trong menu Start rồi mở TurboWarp
 bam 14 780 left; cho 3
 for k in t u r b o; do phim "$k"; done
 cho 2; phim ret; cho 35; chup 9-turbowarp
 
-go_noi_tiep "echo ==TRE-KIEM-TRA==; cat /etc/tre-release; ls -la ~/Desktop; for f in ~/Desktop/*.desktop; do gio info -a metadata::trust \"\$f\" | tail -1; done; dpkg --print-foreign-architectures; wine --version; dpkg -l turbowarp-desktop wine32 | tail -2; grep icon_theme ~/.config/lxqt/lxqt.conf; ls /usr/share/file-manager/actions; pgrep -a -f 'tre-tin-cay|inotifywait|turbowarp' | head; echo ==HET=="
+go_noi_tiep "echo ==TRE-KIEM-TRA==; cat /etc/tre-release; ls -la ~/Desktop; for f in ~/Desktop/*.desktop; do gio info -a metadata::trust \"\$f\" | tail -1; done; dpkg --print-foreign-architectures; wine --version; dpkg -l turbowarp-desktop wine32 | tail -2; grep icon_theme ~/.config/lxqt/lxqt.conf; grep ^Exec /usr/share/applications/turbowarp-desktop.desktop; ls /usr/share/file-manager/actions; pgrep -a -f 'tre-tin-cay|inotifywait|turbowarp' | head; echo ==HET=="
 sleep 10
 
 lenh "quit"; sleep 2; kill "$PID" 2>/dev/null || true
