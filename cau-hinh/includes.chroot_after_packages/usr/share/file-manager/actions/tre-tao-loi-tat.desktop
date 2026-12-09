@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Action
+Name=Tạo lối tắt trên màn hình nền
+Tooltip=Đặt một lối tắt tới mục này ra màn hình nền
+Icon=user-desktop
+TargetContext=true
+TargetLocation=false
+Profiles=tep;
+
+[X-Action-Profile tep]
+Name=Tạo lối tắt
+MimeTypes=all/all;
+Schemes=file;
+Exec=/usr/local/bin/tre-tao-loi-tat %F

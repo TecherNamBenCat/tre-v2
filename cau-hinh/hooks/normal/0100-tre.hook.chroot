@@ -2,6 +2,7 @@
 # Tre: tùy chỉnh bên trong hệ thống, chạy sau khi đã cài đủ phần mềm.
 # Mỗi bước tự bỏ qua nếu không tìm thấy tệp, để không làm hỏng cả quá trình dựng.
 set -e
+TRE_PB="2.2"
 
 # Sửa một mục trong menu ứng dụng mà không tạo bản trùng:
 # đổi chỗ tệp gốc (dpkg-divert) để khi cập nhật phần mềm, tên Tre không bị ghi đè.
@@ -49,6 +50,7 @@ sua_muc pcmanfm-qt.desktop "Quản lý tệp" "" "" "quan ly tep;thu muc;file ex
 sua_muc firefox-esr.desktop "Firefox" "" "" "trinh duyet;trình duyệt;internet;web;"
 sua_muc vym.desktop "Sơ đồ tư duy VYM" "" "" "so do tu duy;sơ đồ tư duy;mindmap;mind map;"
 sua_muc codeblocks.desktop "Code::Blocks" "" "" "lap trinh;lập trình;c++;pascal;"
+sua_muc turbowarp-desktop.desktop "TurboWarp" "" "" "scratch;lap trinh;lập trình;keo tha;kéo thả;sb3;"
 
 echo "[tre] Biểu tượng cài đặt: Cài đặt Tre"
 sua_muc calamares-install-debian.desktop "Cài đặt Tre" /usr/share/tre/logo/tre-logo-256.png
@@ -79,13 +81,13 @@ echo "[tre] Đổi tên trong trình cài đặt"
 BRANDING=/etc/calamares/branding/debian/branding.desc
 if [ -f "$BRANDING" ]; then
     sed -i \
-        -e 's/^\(\s*productName:\).*/\1 "Tre"/' \
-        -e 's/^\(\s*shortProductName:\).*/\1 "Tre"/' \
-        -e 's/^\(\s*version:\).*/\1 "2.1"/' \
-        -e 's/^\(\s*shortVersion:\).*/\1 "2.1"/' \
-        -e 's/^\(\s*versionedName:\).*/\1 "Tre 2.1"/' \
-        -e 's/^\(\s*shortVersionedName:\).*/\1 "Tre 2.1"/' \
-        -e 's/^\(\s*bootloaderEntryName:\).*/\1 "Tre"/' \
+        -e "s/^\(\s*productName:\).*/\1 \"Tre\"/" \
+        -e "s/^\(\s*shortProductName:\).*/\1 \"Tre\"/" \
+        -e "s/^\(\s*version:\).*/\1 \"$TRE_PB\"/" \
+        -e "s/^\(\s*shortVersion:\).*/\1 \"$TRE_PB\"/" \
+        -e "s/^\(\s*versionedName:\).*/\1 \"Tre $TRE_PB\"/" \
+        -e "s/^\(\s*shortVersionedName:\).*/\1 \"Tre $TRE_PB\"/" \
+        -e "s/^\(\s*bootloaderEntryName:\).*/\1 \"Tre\"/" \
         "$BRANDING"
 fi
 
@@ -96,9 +98,12 @@ if [ -f /etc/locale.gen ]; then
 fi
 
 echo "[tre] Ghi tên hệ điều hành"
-cat > /etc/tre-release <<'EOF'
-Tre 2.1 - hệ điều hành học tập, dựng trên Debian 13
-EOF
+echo "Tre $TRE_PB - hệ điều hành học tập, dựng trên Debian 13" > /etc/tre-release
+
+echo "[tre] Bộ biểu tượng Tre (Máy tính màu lá tre)"
+if [ -d /usr/share/icons/Tre ]; then
+    gtk-update-icon-cache -f -q /usr/share/icons/Tre 2>/dev/null || true
+fi
 
 echo "[tre] Cho phép chạy các lệnh của Tre"
 chmod 755 /usr/local/bin/tre-* 2>/dev/null || true

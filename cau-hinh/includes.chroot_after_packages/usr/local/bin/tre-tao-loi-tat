@@ -1,0 +1,29 @@
+#!/bin/bash
+# Tre: "Tạo lối tắt trên màn hình nền" khi bấm chuột phải vào tệp/thư mục (giống Windows).
+# - Ứng dụng (.desktop): chép ra màn hình nền (tự được đánh dấu tin cậy).
+# - Tệp, thư mục khác: tạo lối tắt (liên kết) tên "<tên> - Lối tắt".
+MHN="$(xdg-user-dir DESKTOP 2>/dev/null)"
+[[ -n "$MHN" && "$MHN" != "$HOME" ]] || MHN="$HOME/Desktop"
+mkdir -p "$MHN"
+
+ten_trong() {   # tìm tên chưa có trên màn hình nền: "a - Lối tắt.txt", "a - Lối tắt (2).txt"...
+    local goc="$1" duoi="$2" ten="$1$2" i=2
+    while [[ -e "$MHN/$ten" || -L "$MHN/$ten" ]]; do ten="$goc ($i)$duoi"; i=$((i + 1)); done
+    printf '%s' "$ten"
+}
+
+for nguon in "$@"; do
+    [[ -e "$nguon" ]] || continue
+    nguon="$(realpath "$nguon")"
+    [[ "$(dirname "$nguon")" == "$(realpath "$MHN")" ]] && [[ "$nguon" != *.desktop ]] && continue
+    ten="$(basename "$nguon")"
+    if [[ "$nguon" == *.desktop && -f "$nguon" ]]; then
+        dich="$MHN/$(ten_trong "${ten%.desktop}" .desktop)"
+        cp "$nguon" "$dich"
+        gio set "$dich" metadata::trust true 2>/dev/null || true
+    elif [[ -d "$nguon" || "$ten" != *.* || "$ten" == .* ]]; then
+        ln -s "$nguon" "$MHN/$(ten_trong "$ten - Lối tắt" "")"
+    else
+        ln -s "$nguon" "$MHN/$(ten_trong "${ten%.*} - Lối tắt" ".${ten##*.}")"
+    fi
+done

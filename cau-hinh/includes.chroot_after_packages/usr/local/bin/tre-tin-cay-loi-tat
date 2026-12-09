@@ -1,0 +1,23 @@
+#!/bin/bash
+# Tre: lối tắt (.desktop) mới đặt lên màn hình nền -- ví dụ bằng "Thêm vào màn hình nền"
+# trong menu Start -- được đánh dấu tin cậy ngay, để bấm đúp là chạy như Windows,
+# không hiện dấu "!" và không hỏi lại.
+MHN="$(xdg-user-dir DESKTOP 2>/dev/null)"
+[[ -n "$MHN" && "$MHN" != "$HOME" ]] || MHN="$HOME/Desktop"
+mkdir -p "$MHN"
+
+tin_cay() {
+    local f="$1"
+    [[ "$f" == *.desktop && -f "$f" && ! -L "$f" ]] || return 0
+    if gio info -a metadata::trust "$f" 2>/dev/null | grep -q 'metadata::trust: true'; then
+        return 0
+    fi
+    sleep 0.3
+    gio set "$f" metadata::trust true 2>/dev/null || return 0
+    # Chạm nhẹ để màn hình nền đọc lại tệp và bỏ dấu "!"
+    touch "$f"
+}
+
+for f in "$MHN"/*.desktop; do tin_cay "$f"; done
+inotifywait -m -q -e close_write -e moved_to --format '%w%f' "$MHN" 2>/dev/null |
+while IFS= read -r f; do tin_cay "$f"; done

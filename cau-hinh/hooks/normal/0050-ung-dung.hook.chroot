@@ -1,0 +1,22 @@
+#!/bin/sh
+# Tre 2.2: cài thêm phần mềm không có sẵn trong danh sách gói.
+# Lỗi ở đây chỉ ghi cảnh báo, không làm hỏng cả quá trình dựng.
+export DEBIAN_FRONTEND=noninteractive
+
+echo "[tre] Cài TurboWarp (lập trình kéo thả, mở được tệp Scratch 3 .sb3)"
+DEB=/root/tre-goi/turbowarp-desktop.deb
+if [ -f "$DEB" ]; then
+    apt-get install -y "$DEB" || echo "[tre] CẢNH BÁO: không cài được TurboWarp"
+else
+    echo "[tre] CẢNH BÁO: không có tệp cài TurboWarp"
+fi
+rm -rf /root/tre-goi
+
+echo "[tre] Cài Wine (chạy phần mềm Windows .exe, gồm cả phần mềm 32-bit)"
+dpkg --add-architecture i386
+apt-get update -qq || true
+apt-get install -y --no-install-recommends wine wine64 wine32:i386 fonts-wine \
+    || apt-get install -y --no-install-recommends wine wine64 \
+    || echo "[tre] CẢNH BÁO: không cài được Wine"
+apt-get clean
+exit 0

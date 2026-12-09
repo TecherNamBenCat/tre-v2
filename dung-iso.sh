@@ -1,13 +1,13 @@
 #!/bin/bash
 # =============================================================
-#  Dựng ISO Tre 2.0
+#  Dựng ISO Tre
 #  Chạy trong Debian 13 (máy chủ GitHub chạy sẵn trong một hộp Debian 13).
 #  Dùng tay:  sudo ./dung-iso.sh
 # =============================================================
 set -euo pipefail
 
 GOC="$(cd "$(dirname "$0")" && pwd)"
-PHIEN_BAN="${PHIEN_BAN:-2.1}"
+PHIEN_BAN="${PHIEN_BAN:-2.2}"
 THU_MUC_DUNG="$GOC/dung"
 KET_QUA="$GOC/ket-qua"
 NHAT_KY="$KET_QUA/nhat-ky-dung.log"
@@ -28,7 +28,7 @@ fi
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -y -qq live-build debootstrap xorriso squashfs-tools \
-    mtools dosfstools cpio >/dev/null
+    mtools dosfstools cpio curl ca-certificates >/dev/null
 lb --version
 
 echo "== Bước 2/4: Tạo cấu hình =="
@@ -58,6 +58,20 @@ lb config \
 
 cp -a "$GOC/cau-hinh/." config/
 chmod +x config/hooks/normal/*.hook.chroot
+
+# TurboWarp (lập trình kéo thả, mở được tệp Scratch 3): tải bản chính thức, kiểm tra mã băm
+TW_PB=1.17.1
+TW_SHA=69272fc5e3ec64a07bdbe1d50686c9a027cf1e2279c8b2bca3191e7c9bd0496b
+TW_DEB=config/includes.chroot_after_packages/root/tre-goi/turbowarp-desktop.deb
+mkdir -p "$(dirname "$TW_DEB")"
+if curl -fsSL --retry 3 -o "$TW_DEB" \
+        "https://github.com/TurboWarp/desktop/releases/download/v$TW_PB/TurboWarp-linux-amd64-$TW_PB.deb" \
+    && echo "$TW_SHA  $TW_DEB" | sha256sum -c --quiet; then
+    echo "Đã tải TurboWarp $TW_PB"
+else
+    echo "CẢNH BÁO: không tải được TurboWarp, ISO sẽ không có TurboWarp" | tee -a "$NHAT_KY"
+    rm -f "$TW_DEB"
+fi
 
 # Dịch thêm giao diện sang tiếng Việt (phần bản gốc chưa có): ban-dich/*.ts -> tệp .qm
 if [[ -d "$GOC/ban-dich" ]]; then

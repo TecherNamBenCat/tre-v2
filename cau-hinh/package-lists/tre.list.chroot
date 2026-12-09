@@ -86,3 +86,4 @@ vym
 
 # ---- Quản trị ----
 sudo
+inotify-tools

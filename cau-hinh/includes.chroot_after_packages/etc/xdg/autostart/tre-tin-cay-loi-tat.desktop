@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Tre - lối tắt trên màn hình nền chạy được ngay
+Exec=/usr/local/bin/tre-tin-cay-loi-tat
+NoDisplay=true
+X-LXQt-Need-Tray=false
